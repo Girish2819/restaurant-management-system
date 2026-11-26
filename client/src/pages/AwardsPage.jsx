@@ -4,7 +4,7 @@ const AwardsPage = () => (
       <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-amber-400">Awards & recognition</p>
       <h1 className="max-w-xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">Celebrating the moments that made us proud.</h1>
       <p className="mt-5 max-w-lg leading-7 text-white/60">
-        Our greatest reward is the trust and warmth of every guest who visits NEW RK LINE.
+        Our greatest reward is the trust and warmth of every guest who visits NEW HYDERABADI BIRYANI.
       </p>
     </div>
     <div className="rounded-2xl border border-white/10 bg-[#10262a] p-8 sm:p-10">

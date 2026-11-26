@@ -100,7 +100,7 @@ const PublicMenuPage = () => {
       <div className="mx-auto max-w-7xl">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-amber-700">From our kitchen</p>
         <h1 className="font-serif text-4xl font-semibold sm:text-5xl">Our menu</h1>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">Explore the dishes we prepare with care. Our menu is updated by the restaurant team.</p>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">Explore the dishes we prepare with care.</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-serif text-2xl font-semibold">Choose a category</h2>

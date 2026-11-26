@@ -1,38 +1,14 @@
-# Restaurant Management System
+# NEW HYDERABADI BIRYANI
 
-A full-stack restaurant management application for public menu browsing and day-to-day restaurant operations. It includes role-based admin and waiter dashboards, order management, expenses, staff management, and revenue insights.
+A public website for NEW HYDERABADI BIRYANI. Visitors can learn about the restaurant, browse its menu, and request a table booking.
 
 ## Features
 
-### Public website
-- Restaurant landing page
-- Public menu with item search and category browsing
-- Restaurant story, awards, booking, and contact pages
-- Responsive layout
-- Progressive Web App (PWA) support
-
-### Admin dashboard
-- Today's orders, revenue, expenses, labour cost, profit, and margin
-- 7-day and 30-day revenue and expense charts
-- Recent order activity
-- Add and delete restaurant expenses
-- Reset today's orders and expenses
-- Create and remove staff members
-- Add, edit, search, and delete menu items
-- Create dine-in, takeaway, and delivery orders
-
-### Staff dashboard
-- Role-based waiter login
-- Create orders
-- View completed order history
-- Track the staff member's order count
-
-### API and authentication
-- JWT-based authentication
-- Protected routes and role authorization
-- bcrypt password hashing
-- MongoDB-backed users, menus, orders, and expenses
-- Automatic database seeding for the default admin and menu
+- Restaurant landing page, story, awards, and contact information
+- Public menu with category browsing
+- Table booking request form
+- Responsive layout and Progressive Web App (PWA) support
+- Optional MongoDB-backed public menu API with initial menu seeding
 
 ## Tech Stack
 
@@ -50,8 +26,6 @@ A full-stack restaurant management application for public menu browsing and day-
 - Express
 - MongoDB
 - Mongoose
-- JSON Web Tokens
-- bcryptjs
 
 ## Project Structure
 
@@ -89,14 +63,13 @@ git clone https://github.com/Girish2819/restaurant-management-system.git
 cd restaurant-management-system
 ```
 
-### 2. Configure the backend
+### 2. Configure the backend (for the live menu)
 
 Create `server/.env`:
 
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/restaurant
-JWT_SECRET=replace-with-a-long-random-secret
 ```
 
 For MongoDB Atlas, set `MONGO_URI` to your Atlas connection string.
@@ -131,18 +104,7 @@ npm run dev
 - Backend: `http://localhost:5000`
 - API base URL: `http://localhost:5000/api`
 
-The backend seeds its default admin and menu only when they do not already exist.
-
-## Default Admin Login
-
-Use the following credentials for the first local setup:
-
-```text
-Username: ashu123
-Password: ashu123
-```
-
-Change the default password and `JWT_SECRET` before deploying to production.
+The backend seeds the public menu only when the menu collection is empty.
 
 ## Frontend Configuration
 
@@ -172,38 +134,22 @@ The Vite development server proxies `/api` requests to `http://localhost:5000`.
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
 
-## Main Routes
+## Public Routes
 
-| Path | Access | Purpose |
-| --- | --- | --- |
-| `/` | Public | Welcome page |
-| `/menu` | Public | Browse menu items |
-| `/our-story` | Public | Restaurant information |
-| `/awards` | Public | Awards |
-| `/booking` | Public | Table booking |
-| `/contact` | Public | Contact information |
-| `/auth/login` | Public | Staff and admin login |
-| `/admin` | Admin | Operations dashboard |
-| `/admin/menu-manager` | Admin | Manage menu items |
-| `/admin/take-order` | Admin | Create an order |
-| `/waiter` | Waiter | Staff order dashboard |
+| Path | Purpose |
+| --- | --- |
+| `/` | Welcome page |
+| `/menu` | Browse menu items |
+| `/our-story` | Restaurant information |
+| `/awards` | Awards |
+| `/booking` | Table booking request form |
+| `/contact` | Contact information |
 
 ## API Overview
 
-All protected endpoints require:
-
-```http
-Authorization: Bearer <jwt-token>
-```
-
-| Area | Endpoints | Access |
-| --- | --- | --- |
-| Authentication | `POST /api/auth/login`, `GET /api/auth/me` | Public / authenticated |
-| Staff | `GET, POST /api/auth/waiters`, `DELETE /api/auth/waiters/:id` | Admin |
-| Menu | `GET /api/menu`, `POST, PUT, DELETE /api/menu/:id` | Public reads / admin writes |
-| Orders | `GET, POST /api/orders`, `GET /api/orders/recent`, `GET /api/orders/count` | Protected |
-| Expenses | `GET, POST /api/expenses` | Admin |
-| Dashboard | `GET /api/dashboard/stats`, `GET /api/dashboard/chart`, `POST /api/dashboard/reset-today` | Admin |
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/menu` | Read the restaurant menu |
 
 ## Production Build
 
@@ -218,17 +164,13 @@ The static build is generated in `client/dist/`. The included `client/vercel.jso
 
 For deployment:
 
-1. Deploy the backend and set `PORT`, `MONGO_URI`, and `JWT_SECRET` in the hosting environment.
+1. Deploy the backend and set `PORT` and `MONGO_URI` in the hosting environment.
 2. Set `VITE_API_URL` to the deployed API URL.
 3. Build and deploy the `client` directory.
 4. Configure the frontend host to serve `index.html` as a fallback for application routes.
 
 ## Data Models
 
-The MongoDB database uses the following main collections:
+The MongoDB database uses the following collection:
 
-- `users` - admins and staff members
 - `menu` - menu items, categories, codes, and prices
-- `orders` - order type, items, amount, status, and waiter
-- `expenses` - expense category and amount
-- `restaurants` - restaurant profile information

@@ -9,9 +9,9 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "Restaurant OS",
-        short_name: "Restaurant",
-        description: "Restaurant Management System",
+        name: "NEW HYDERABADI BIRYANI",
+        short_name: "HYDERABADI BIRYANI",
+        description: "Discover NEW HYDERABADI BIRYANI",
         theme_color: "#0f172a",
         background_color: "#ffffff",
         display: "standalone",

@@ -1,5 +1,3 @@
-import bcrypt from "bcryptjs";
-import User from "../models/User.js";
 import Menu from "../models/Menu.js";
 
 const menuItems = [
@@ -39,20 +37,6 @@ const menuItems = [
 ];
 
 const seedDatabase = async () => {
-  const adminExists = await User.findOne({ role: "admin" });
-
-  if (!adminExists) {
-    const adminPassword = await bcrypt.hash("ashu123", 10);
-    await User.create({
-      name: "Ashutosh",
-      username: "ashu123",
-      mobile: "9999999999",
-      password: adminPassword,
-      role: "admin",
-    });
-    console.log("Default admin created: username ASHU / password ashu123");
-  }
-
   const menuCount = await Menu.countDocuments();
   if (menuCount === 0) {
     await Menu.insertMany(menuItems);

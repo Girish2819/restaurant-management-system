@@ -14,7 +14,7 @@ const BookingPage = () => {
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-amber-400">Reserve a table</p>
         <h1 className="max-w-xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">Make your next meal memorable.</h1>
         <p className="mt-5 max-w-lg leading-7 text-white/60">
-          Share your preferred date and party size. We look forward to welcoming you at NEW RK LINE.
+          Share your preferred date and party size. We look forward to welcoming you at NEW HYDERABADI BIRYANI.
         </p>
       </div>
 

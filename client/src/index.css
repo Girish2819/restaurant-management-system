@@ -25,6 +25,11 @@ body {
   font-family: "Playfair Display", Georgia, serif;
 }
 
+.hero-sketch-text {
+  -webkit-text-stroke: 0.35px currentColor;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.18), -0.7px -0.5px 0 rgba(0, 0, 0, 0.12);
+}
+
 .hero-photo-track {
   animation: hero-photo-loop 25s infinite;
 }
