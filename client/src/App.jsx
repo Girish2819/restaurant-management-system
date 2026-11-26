@@ -11,6 +11,8 @@ import PublicLayout from "./components/PublicLayout";
 import PublicMenuPage from "./pages/PublicMenuPage";
 import OurStoryPage from "./pages/OurStoryPage";
 import ContactPage from "./pages/ContactPage";
+import AwardsPage from "./pages/AwardsPage";
+import BookingPage from "./pages/BookingPage";
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
             <Route path="/" element={<Welcome />} />
             <Route path="/menu" element={<PublicMenuPage />} />
             <Route path="/our-story" element={<OurStoryPage />} />
+            <Route path="/awards" element={<AwardsPage />} />
+            <Route path="/booking" element={<BookingPage />} />
             <Route path="/contact" element={<ContactPage />} />
           </Route>
           <Route path="/auth/login" element={<AuthLogin />} />

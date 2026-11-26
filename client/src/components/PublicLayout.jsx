@@ -5,6 +5,8 @@ const navItems = [
   { label: "Home", to: "/", end: true },
   { label: "Menu", to: "/menu" },
   { label: "Our story", to: "/our-story" },
+  { label: "Awards", to: "/awards" },
+  { label: "Booking", to: "/booking" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -61,25 +63,27 @@ const PublicLayout = () => {
               {item.label}
             </NavLink>
           ))}
-          <Link to="/auth/login" onClick={() => setMobileMenuOpen(false)} className="mt-1 rounded-lg border border-amber-400/70 px-4 py-3 text-center text-sm font-semibold text-amber-300 transition hover:bg-amber-400 hover:text-[#102125] md:mt-0 md:py-2">
-            Staff sign in
-          </Link>
         </nav>
       </header>
 
       <Outlet />
 
-      <footer className="border-t border-white/10 bg-[#061317] px-5 py-10 sm:px-8 lg:px-12">
+      <footer className="relative bg-[#061317] px-5 pb-10 pt-16 sm:px-8 lg:px-12">
+        <svg className="pointer-events-none absolute -top-16 left-0 h-16 w-full" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 52 C200 92 340 90 520 54 C700 18 850 14 1030 50 C1200 84 1300 82 1440 46 L1440 100 L0 100 Z" fill="#061317" />
+        </svg>
         <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-serif text-xl font-semibold">NEW RK LINE</p>
             <p className="mt-1 text-xs text-white/50">Hotel & Family Restaurant</p>
           </div>
           <div className="text-sm text-white/60">
-            <p className="font-semibold text-white">Come visit us</p>
-            <p className="mt-1">Find visit information on our contact page.</p>
+            <p className="font-semibold text-white">Visit us</p>
+            <p className="mt-1">Join us for a warm meal and a memorable experience.</p>
           </div>
-          <Link to="/auth/login" className="text-xs font-semibold text-white/45 transition hover:text-amber-300">Staff sign in</Link>
+          <div className="flex flex-wrap gap-5 text-xs font-semibold">
+            <Link to="/contact" className="text-white/65 transition hover:text-amber-300">Contact us</Link>
+          </div>
         </div>
         <p className="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-5 text-xs text-white/35">© {new Date().getFullYear()} NEW RK LINE Hotel & Family Restaurant</p>
       </footer>

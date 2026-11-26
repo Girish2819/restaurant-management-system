@@ -24,3 +24,22 @@ body {
 .font-serif {
   font-family: "Playfair Display", Georgia, serif;
 }
+
+.hero-photo-track {
+  animation: hero-photo-loop 25s infinite;
+}
+
+@keyframes hero-photo-loop {
+  0%, 16% { transform: translateX(0); }
+  20%, 36% { transform: translateX(-16.6667%); }
+  40%, 56% { transform: translateX(-33.3333%); }
+  60%, 76% { transform: translateX(-50%); }
+  80%, 96% { transform: translateX(-66.6667%); }
+  100% { transform: translateX(-83.3333%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-track {
+    animation: none;
+  }
+}
